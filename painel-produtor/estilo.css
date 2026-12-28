@@ -1,0 +1,11 @@
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+main{max-width:40rem;margin:auto;padding:1rem}
+[hidden]{display:none!important}
+label{display:block;margin-bottom:.75rem}
+input{display:block;width:100%;box-sizing:border-box;padding:.6rem;font:inherit}
+button{padding:.6rem 1.2rem;font:inherit}
+.rolar{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:.4rem;border-bottom:1px solid #8884;white-space:nowrap}
+details{margin-top:1rem;border-top:1px solid #8884;padding-top:.5rem}
+summary{cursor:pointer;font-weight:600;padding:.4rem 0}

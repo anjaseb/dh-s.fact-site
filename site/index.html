@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co">
+<title>DH s.fact – Consulta</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<img src="logo.png" alt="" width="72" height="72"><h1>DH<br><small>S.fact</small></h1>
+<form id="entrar" hidden><label>Email<input type="email" name="email" autocomplete="username" required></label>
+<label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+<button>Entrar</button></form>
+<section id="painel" hidden><div id="empresas"></div><details><summary>Mudar a palavra-passe</summary><form id="mudar">
+<label>Palavra-passe actual<input type="password" name="actual" autocomplete="current-password" required></label>
+<label>Nova (mínimo 10 caracteres)<input type="password" name="nova" autocomplete="new-password" minlength="10" required></label>
+<label>Repetir a nova<input type="password" name="repetida" autocomplete="new-password" minlength="10" required></label>
+<button>Guardar</button><p id="msg-senha" aria-live="polite"></p></form></details><button id="sair">Sair</button></section>
+<p id="msg" aria-live="polite"></p>
+</main><script src="config.js"></script><script src="app.js"></script></body></html>

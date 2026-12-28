@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co">
+<title>DH s.fact – Administração de planos</title><link rel="stylesheet" href="estilo.css"></head><body><main>
+<h1>Planos</h1>
+<form id="entrar"><label>Email<input type="email" name="email" autocomplete="username" required></label>
+<label>Senha<input type="password" name="senha" autocomplete="current-password" required></label><button>Entrar</button></form>
+<section id="painel" hidden>
+<label>Procurar por NIF<input id="nif"></label><button type="button" id="actualizar">Actualizar</button> <button type="button" id="libertar">Libertar computadores deste NIF</button>
+<h3>Pedidos pendentes</h3><div id="pendentes"></div>
+<h3>Planos concedidos</h3><div id="concedidos"></div>
+<button type="button" id="sair">Sair</button>
+</section>
+<p id="msg" aria-live="polite"></p>
+</main><script src="config.js"></script><script src="admin.js"></script></body></html>

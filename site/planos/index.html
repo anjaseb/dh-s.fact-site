@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://*.supabase.co">
+<title>DH s.fact – Planos</title><link rel="stylesheet" href="../estilo.css"></head><body><main>
+<img src="../logo.png" alt="" width="72" height="72"><h1>Planos</h1>
+<form id="pedido">
+<label>1. Escolha o plano<select name="plano" required></select></label>
+<p>2. Faça a transferência do valor do plano:</p>
+<p id="banco"></p>
+<label>3. NIF da empresa<input name="nif" minlength="9" maxlength="14" required></label>
+<label>Referência da transferência<input name="referencia" minlength="4" maxlength="60" required></label>
+<button disabled>Enviar</button>
+<p id="msg" aria-live="polite"></p>
+</form>
+<p>Ao enviar o pedido aceita os <a href="termos.html">termos de licença</a> e a <a href="privacidade.html">política de privacidade</a>.</p>
+</main><script src="../config.js"></script><script src="banco.js"></script><script src="planos.js"></script></body></html>
