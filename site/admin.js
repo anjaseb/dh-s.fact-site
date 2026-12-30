@@ -30,7 +30,7 @@ function desenhar(){
   const q=el('nif').value.trim().toUpperCase();
   const tem=x=>x.nif.includes(q);
   const pend=pedidos.filter(tem).map(x=>{
-    const p=linha([x.nif,nomes[x.plano]||x.plano,'Ref. '+x.referencia,dia(x.criado_em)]);
+    const p=linha([x.nif,nomes[x.plano]||x.plano,'Ref. '+x.referencia,x.email||'sem email',dia(x.criado_em)]);
     const b=document.createElement('button');b.type='button';b.textContent='Conceder';
     b.onclick=()=>conceder(x,b);p.append(' ',b);return p;
   });
@@ -49,7 +49,7 @@ async function carregar(){
   [pedidos,licencas]=await Promise.all([
     pedir('/rest/v1/pedido?estado=eq.pendente&order=criado_em'),
     pedir('/rest/v1/licenca?order=fim.desc&limit=1000')]);
-  el('entrar').hidden=true;el('painel').hidden=false;desenhar();avisar();
+  el('entrar').hidden=true;el('painel').hidden=false;desenhar();avisar();window.carregarContas?.();
 }
 const titulo=document.title;
 function avisar(){
@@ -78,6 +78,7 @@ async function conceder(x,b){
     const numero=await pedir('/rest/v1/rpc/conceder_plano',{p_pedido:x.id});
     await carregar();
     el('msg').textContent=`Plano concedido ao NIF ${x.nif}. Código de activação (entregue só ao cliente): ${numero}`;
+    if(x.email){const a=document.createElement('a');a.textContent=' Enviar o código por email';a.href='mailto:'+encodeURIComponent(x.email)+'?subject='+encodeURIComponent('DH s.fact: código de activação')+'&body='+encodeURIComponent(`O seu plano foi activado. Código de activação: ${numero}\nNo programa, abra Planos, escreva o código e carregue em Activar.`);el('msg').append(a)}
   }catch(e){el('msg').textContent=e.message;b.disabled=false}
 }
 el('entrar').addEventListener('submit',async e=>{
