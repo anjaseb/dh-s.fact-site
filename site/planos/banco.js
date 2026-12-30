@@ -1,2 +1,1 @@
-// Gerado por ferramentas/definir-dominio.mjs. Não editar.
-const BANCO={"titular":"","banco":"","iban":""};
+const BANCO={"banco":"Banco Millennium Atlantico","titular":"HD","iban":"AO06.0055.0000.1788.0587.1019.5"};
