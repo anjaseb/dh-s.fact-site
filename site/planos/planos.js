@@ -26,7 +26,7 @@ f.addEventListener('submit',async e=>{
   const d=f.elements;
   try{
     const r=await fetch(CONFIG.url+'/rest/v1/rpc/enviar_pedido',{method:'POST',headers:cab,body:JSON.stringify({
-      p_nif:d.nif.value.trim().toUpperCase(),p_plano:d.plano.value,p_referencia:d.referencia.value.trim()})});
+      p_nif:d.nif.value.trim().toUpperCase(),p_plano:d.plano.value,p_referencia:d.referencia.value.trim(),p_email:d.email.value.trim()})});
     if(!r.ok)throw 0;
     d.referencia.value='';
     msg.textContent='Pedido enviado. O plano é activado depois de confirmarmos o pagamento.';
